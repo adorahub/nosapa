@@ -40,7 +40,7 @@ async function refresh(token:string) {
   }
   partial = !entries.size || batches.some(b=>b.status==='rejected')
   if(entries.size && (!partial || !cached.length)) cached=[...entries.values()]
-  if(!partial) await db`insert into nosapa.catalogue_cache(slot,listings) values ('movies',${JSON.stringify(cached)}::jsonb) on conflict(slot) do update set listings=excluded.listings,refreshed_at=now()`
+  if(!partial) await db`insert into nosapa.catalogue_cache(slot,listings) values ('movies',${db.json(cached)}::jsonb) on conflict(slot) do update set listings=excluded.listings,refreshed_at=now()`
   nextRefresh=Date.now()+(partial?60000:3600000)
 }
 Deno.serve(async req=>{
@@ -52,7 +52,7 @@ Deno.serve(async req=>{
     await refreshing
   }
   if(!cached.length)return Response.json({error:'Catalogue unavailable'},{status:502})
-  const links=await db`select tmdb_id,download_page,youtube_id from nosapa.movie_links where published and tmdb_id in (select substring(item->>'id' from 3)::bigint from jsonb_array_elements(${JSON.stringify(cached)}::jsonb) item)`
+  const links=await db`select tmdb_id,download_page,youtube_id from nosapa.movie_links where published and tmdb_id in (select substring(item->>'id' from 3)::bigint from jsonb_array_elements(${db.json(cached)}::jsonb) item)`
   const movies=cached.map(m=>{
     const row=links.find(l=>'tm'+l.tmdb_id===m.id)
     if(!row)return m
@@ -60,4 +60,3 @@ Deno.serve(async req=>{
   })
   return Response.json({movies,partial},{headers:{'Cache-Control':'public, max-age=60'}})
 })
-
