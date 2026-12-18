@@ -1,0 +1,108 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>NOSAPA • Movie discovery</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#09090b;color:white;font:15px Arial,sans-serif;--red:#f32637;--pad:4vw;--art:url(art.png)}button,a,input,textarea,select{font:inherit;color:inherit}button,a{cursor:pointer;border:0;background:none;padding:0;text-decoration:none}button:hover,a:hover{color:#ff6772}header,nav,.line,footer,.actions{display:flex;align-items:center;gap:22px}header,footer,.line{justify-content:space-between}header{padding:19px var(--pad);background:#0c0c0f}strong{font-size:clamp(19px,2vw,29px);letter-spacing:-1px;font-weight:1000}strong i{color:var(--red);font-size:1.25em;margin-right:7px}nav{overflow:auto;scrollbar-width:none;white-space:nowrap}nav button{padding:11px 0;border-bottom:2px solid transparent;color:#ccc}nav .active{border-color:var(--red);color:white;font-weight:bold}.hero{position:relative;isolation:isolate;overflow:hidden;background:#101116;min-height:min(39vw,610px);display:flex;align-items:center;padding:4vw var(--pad)}.scene{position:absolute;inset:0;z-index:-2;background-size:179% auto;background-position:87% 13%;background-image:var(--art)}.hero:after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#09090b 9%,#09090bf5 31%,transparent 71%),linear-gradient(transparent 68%,#09090b)}.copy{max-width:44%}small,.meta,footer{color:#b6b6be}.label{font-size:11px;font-weight:bold;letter-spacing:3px;text-transform:uppercase}.label:before{content:'';display:inline-block;background:var(--red);width:32px;height:3px;margin:0 12px 3px 0}h1{font:bold italic clamp(48px,7vw,118px)/.95 Arial;letter-spacing:-.065em;text-transform:uppercase;margin:22px 0;color:#fff7e6}p{line-height:1.55;color:#ddd;overflow-wrap:anywhere}.copy p{font-size:17px;max-width:420px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.actions{gap:10px;flex-wrap:wrap;margin-top:22px}.btn{padding:14px 19px;border-radius:9px;background:#ffffff16;border:1px solid #ffffff30;font-weight:bold}.red{background:#d5091a;border-color:#d5091a}.btn:hover{color:white;filter:brightness(1.3)}main,footer,#find{padding:0 var(--pad)}h2{letter-spacing:-.6px;font-size:clamp(21px,2vw,30px)}.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:24px 1.2vw;margin-bottom:32px}.card{min-width:0;text-align:left}.poster{display:block;aspect-ratio:.625;border-radius:10px;background:#24232c center/cover;overflow:hidden;position:relative;transition:.2s}.poster img{width:100%;height:100%;object-fit:cover}.card:hover .poster{transform:translateY(-4px)}.card b,.card small{display:block;margin-top:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.poster em{position:absolute;bottom:7px;left:6px;background:#09090bdb;padding:5px 8px;border-radius:5px;font:11px Arial}.poster span{display:block;padding:14px;font-size:18px;font-weight:bold;overflow-wrap:anywhere}footer{border-top:1px solid #292930;padding-block:25px;font-size:13px}dialog{background:#18181e;color:white;border:none;border-radius:18px;width:min(640px,94vw);padding:24px}dialog::backdrop{background:#000c}video{width:100%;max-height:55vh;background:black}input,textarea,select{background:#0e0e12;padding:12px;border:1px solid #414148;border-radius:7px;width:100%;margin:6px 0}input[type=checkbox]{width:auto}#find{margin:12px 0}#find input{max-width:620px}.close{font-size:27px}#notice{color:#ffb49f}#dots{position:absolute;bottom:10%;right:5%}#dots button{padding:6px;color:#aaa}#dots .on{color:var(--red)}[hidden]{display:none!important}
+@media(max-width:980px){header{flex-wrap:wrap;gap:5px;padding-bottom:0}nav{order:3;width:100%}.grid{grid-template-columns:repeat(4,1fr)}.copy{max-width:60%}.scene{background-size:auto 245%;background-position:84% 13%}}
+@media(max-width:680px){body{font-size:14px}.hero{min-height:110vw;padding:52vw 4vw 35px;align-items:end}.scene{background-size:285% auto;background-position:81% 16%}.hero:after{background:linear-gradient(transparent 30%,#09090b 73%)}.copy{max-width:100%;width:100%}.copy p{display:none}h1{font-size:13vw;margin:13px 0}.grid{grid-template-columns:repeat(3,1fr);gap:18px 2vw}.poster{border-radius:6px}.actions{margin-top:16px}.btn{padding:12px;flex:auto;text-align:center}.label{font-size:9px}#dots{bottom:1%;right:40%}header .actions{margin:0}.card b{font-size:13px}footer{flex-wrap:wrap}.poster span{font-size:13px;padding:9px}}
+.filters,.checks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:10px;margin:18px 0}.checks{grid-template-columns:repeat(3,1fr)}summary{cursor:pointer;padding:12px 0;color:#ffd4c7}.poster:has(span){background:linear-gradient(145deg,#883c51,#25172e 65%,#070614)}.card:nth-child(even) .poster:has(span){background:linear-gradient(145deg,#256367,#161f32 65%,#070614)}.poster span{overflow-wrap:anywhere}.filters button{color:#ff6974}@media(max-width:680px){.filters,.checks{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}.filters select{margin:0;padding:10px 5px}}</style>
+<header><button onclick="home()"><strong><svg width="1.25em" height="1em" viewBox="0 0 42 32" style="vertical-align:middle;margin:0 6px 4px 0"><path fill="#ff253a" d="M0 31V1H9L23 18V1H32V31H23L9 14V31Z"/><path fill="#ff253a" d="M35 10L42 16L35 22Z"/></svg>NOSAPA</strong></button><nav id=nav></nav><div class=actions><button onclick="searchOpen()" aria-label=Search><svg width=23 height=23 stroke=currentColor stroke-width=2 fill=none><circle cx=9 cy=9 r=7/><path d="M14 14L21 21"/></svg></button><button onclick="choose('My list')">♡ My list</button></div></header>
+<div hidden id=find><input id=query type=search placeholder="Search by title, year or genre" oninput="render()"><button onclick="home()"> Close</button></div>
+<section class=hero id=hero></section><main><div id=notice></div><div id=lists></div></main>
+<footer><span>NOSAPA © 2026</span><button onclick="details(test)">Test player</button><button onclick="admin()">Manage library</button><small>This product uses the TMDB API but is not endorsed or certified by TMDB.</small></footer>
+<dialog id=modal><div class=line><h2 id=heading></h2><button class=close aria-label=Close onclick="modal.close()">×</button></div><div id=panel></div></dialog>
+<script>
+const $=id=>document.getElementById(id), modal=$('modal'),panel=$('panel'),query=$('query')
+const esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const test={id:'test',title:'Playback test',category:'12 second sample',src:'test.mp4',download:true}
+const samples=['Red Dust','The Vow','Cold Signal','Spring Rain','After Hours','Deep Blue','Last Exit'].map((title,i)=>({title,id:'demo'+i,i,category:['Western','Nollywood','Sci-Fi','K-Drama','Crime','Adventure','Nollywood'][i],year:2026,description:['A rider crosses the desert to collect an old debt.','A Lagos wedding brings two rival families together.','An astronaut hears a distress call in her own voice.','One umbrella brings two old friends back together.','A midnight drive turns into a chase across the city.','A diver follows a whale into uncharted waters.','A Lagos detective has one night to find his missing brother before the city wakes up.'][i]}))
+const cats=['Movies','TV Series','Short films','Miniseries','Specials']
+const places=['African movies','Nollywood','Ghana','Kenya','South Africa','Uganda','Senegal','Egypt','Morocco','Ethiopia','Hollywood','Bollywood','Mollywood','Malayalam','Tollywood','K-Drama','Korea','Japan','Chinese','Thai','Turkish','British','European','Latin American','Filipino','Indian']
+const ids={28:'Action',12:'Adventure',16:'Animation',35:'Comedy',80:'Crime',99:'Documentary',18:'Drama',10751:'Family',14:'Fantasy',36:'History',27:'Horror',10402:'Music',9648:'Mystery',10749:'Romance',878:'Sci-Fi',53:'Thriller',10752:'War',37:'Western',10770:'TV movie'}
+const genres=['Anime',...Object.values(ids),'Biography','Sports','Reality','Superhero','Faith','Martial arts','Kids','Musical','Stand-up','Political','Period drama','Suspense'].sort()
+const groups=[cats,places,genres],labels=['Format','Cinema','Genre']
+let filters=['','','']
+;['Western, Hollywood, Adventure','Nollywood, Romance, Drama','Sci-Fi, Hollywood','K-Drama, TV Series, Romance','Crime, Thriller','Adventure, Documentary','Nollywood, Action, Thriller'].forEach((tags,i)=>samples[i].tags=tags)
+;[['Lantern Sky','Japan, Anime, Fantasy, Animation'],['Monsoon Letters','Mollywood, Mystery, Drama'],['The Accra Express','Ghana, Comedy'],['Night Train to Nairobi','Kenya, Thriller'],['One More Sunrise','Bollywood, Romance'],['Orbit Academy','Japan, Anime, TV Series, Sci-Fi']].forEach(([title,tags],i)=>samples.push({id:'extra'+i,title,tags,category:tags.split(',')[0],year:2025,i:7+i}))
+function tagsOf(m){
+ const a=new Set([m.category,...(m.tags||'').split(',').map(x=>x.trim()),...(m.codes||[]).map(x=>ids[x])].filter(Boolean))
+ if(m.language==='ml')a.add('Malayalam')
+ if(places.slice(1,10).some(x=>a.has(x)))a.add('African movies')
+ if(a.has('Mollywood'))a.add('Malayalam')
+ if(['Malayalam','Bollywood','Tollywood'].some(x=>a.has(x)))a.add('Indian')
+ if(a.has('K-Drama'))a.add('Korea')
+ if(!cats.some(x=>a.has(x)))a.add('Movies')
+ return [...a]
+}
+function controls(){return '<div class="filters">'+groups.map((g,i)=>'<select aria-label="'+labels[i]+'" onchange="filters['+i+']=this.value;render()"><option value="">All · '+labels[i]+'</option>'+g.map(v=>'<option '+(filters[i]===v?'selected':'')+'>'+v+'</option>').join('')+'</select>').join('')+'<button onclick="choose(&quot;Explore&quot;)">Reset</button></div>'}
+function fields(m){
+ const a=[m.category,...(m.tags||'').split(',').map(x=>x.trim())]
+ return '<label>Format<select name=category>'+cats.map(c=>'<option '+(a.includes(c)?'selected':'')+'>'+c+'</option>').join('')+'</select></label>'+[places,genres].map((g,i)=>'<details><summary>'+labels[i+1]+' · select all that apply</summary><div class=checks>'+g.map(v=>'<label><input type=checkbox name=tag value="'+v+'" '+(a.includes(v)?'checked':'')+'> '+v+'</label>').join('')+'</div></details>').join('')
+}
+let data=[],catalog=[],tab='Home',slide=0,key='',saved=JSON.parse(localStorage.nosapa||'[]'),demo=true
+function choose(v){filters=groups.map(g=>g.includes(v)?v:'');tab=v;query.value='';$('find').hidden=true;render();scrollTo(0,0)}
+function home(){choose('Home')}
+function searchOpen(){filters=['','',''];tab='Home';$('find').hidden=false;query.focus();render()}
+function poster(m){if(m.youtubeId&&!m.poster)m={...m,poster:'https://i.ytimg.com/vi/'+m.youtubeId+'/hqdefault.jpg'};let i=m.i;return '<div class="poster" '+(i>=0&&i<6?'style="background-image:var(--art);background-size:615% auto;background-position:'+([24,271,519,768,1017,1265][i]/1286*100)+'% 94%"':'')+'>'+(m.poster?'<img alt="" src="'+esc(m.poster)+'">':i>=0&&i<6?'':'<span>'+esc(m.title)+'</span>')+(m.youtubeId?'<em>▶ YouTube ↗</em>':m.src?'<em>▶ Play</em>':'')+'</div>'}
+function ytLink(m,cls){return '<a class="'+cls+'" rel="noopener noreferrer" target="_blank" href="'+esc(m.external)+'">'}
+function row(name,list){
+ return '<h2>'+esc(name)+'</h2><div class=grid>'+list.map(m=>{
+ const start=m.youtubeId?ytLink(m,'card'):'<button class=card onclick="details(catalog['+catalog.indexOf(m)+'])">'
+ return start+poster(m)+'<b>'+esc(m.title)+'</b><small>'+esc([m.year,...tagsOf(m)].filter(Boolean).join(' · '))+'</small>'+(m.youtubeId?'</a>':'</button>')
+ }).join('')+'</div>'
+}
+function toggle(id){saved=saved.includes(id)?saved.filter(x=>x!==id):[...saved,id];localStorage.nosapa=JSON.stringify(saved);render();if(modal.open)details(catalog.find(m=>m.id===id))}
+function feature(){
+const f=demo?[samples[6],samples[0],samples[1],samples[3]]:data.slice(0,5),m=f[slide%f.length],i=catalog.indexOf(m)
+$('hero').innerHTML='<div class=scene></div><div class=copy><div class=label>'+(demo?'Featured • Demo':m.youtubeId?'YouTube':m.external?'External download':m.src?'Now playing':'In cinemas')+'</div><h1>'+esc(m.title)+'</h1><div class=meta>'+esc([m.year,m.category,m.i===6?'Action thriller':''].filter(Boolean).join('　•　'))+'</div><p>'+esc(m.description)+'</p><div class=actions>'+(m.youtubeId?ytLink(m,'red btn')+'▶ Watch on YouTube ↗</a>':'<button class="red btn" onclick="details(catalog['+i+'])">'+(m.src?'▶　Watch now':'ⓘ　Movie details')+'</button>')+'<button class=btn onclick="toggle(\''+m.id+'\')">'+(saved.includes(m.id)?'✓ Saved':'＋ My list')+'</button></div></div><div id=dots>'+f.map((v,j)=>'<button aria-label="Slide '+(j+1)+'" class="'+(v===m?'on':'')+'" onclick="slide='+j+';feature()">●</button>').join('')+'</div>'
+if(m.i!==6){const s=document.querySelector('.scene');s.style.background='#27222c';if(m.youtubeId||m.poster||m.i!=null){s.innerHTML=poster(m);s.firstChild.style.cssText+=';width:100%;height:100%;filter:blur(12px);opacity:.55;transform:scale(1.2)'}}
+}
+function render(){
+$('nav').innerHTML=['Home','Explore','Movies','TV Series','Anime','African movies','Nollywood'].map(t=>'<button class="'+(tab===t?'active':'')+'" onclick="choose(\''+t+'\')">'+t+'</button>').join('')
+let base=tab==='Home'&&$('find').hidden
+$('hero').hidden=!base
+if(base)feature()
+let q=query.value.trim().toLowerCase(),results=catalog.filter(m=>{const a=tagsOf(m);return (tab!=='My list'||saved.includes(m.id))&&filters.every(f=>!f||a.includes(f))&&[m.title,...a,m.year].join(' ').toLowerCase().includes(q)})
+let h=''
+if(base){
+if(demo)h=row('New releases · Demo',samples.slice(0,6))+row('World cinema · Demo',samples.slice(7))
+else {let live=data.filter(m=>m.src||m.external),up=data.filter(m=>!m.src&&!m.external);if(live.length)h+=row('Recently added',live);if(up.length)h+=row('In Nigerian cinemas',up)}
+}else{
+if(tab!=='My list')h+=controls()
+h+=row((q?'Search results':filters.filter(Boolean).join(' · ')||tab)+' ('+results.length+')',results)
+if(!results.length)h+='<p>'+(tab==='My list'?'Use + My list on a title to save it on this device.':'No matching titles yet.')+'</p><button class=btn onclick="home()">Browse home</button>'
+}
+$('lists').innerHTML=h
+}
+function openBox(title,html){$('heading').textContent=title;panel.innerHTML=html;if(!modal.open)modal.showModal()}
+modal.onclose=()=>{if(!modal.open)panel.innerHTML=''
+}
+function details(m){
+if(m.youtubeId){window.open(m.external,"_blank","noopener,noreferrer");return}
+openBox(m.title,(m.src?'<video controls playsinline src="'+m.src+'"></video>':'')+'<p>'+esc([m.year,...tagsOf(m)].filter(Boolean).join(' • '))+'</p><p>'+esc(m.description)+'</p>'+(m.review?'<h3>Our take</h3><p>'+esc(m.review)+'</p>':'')+(!m.src&&!m.external?'<small>'+(m.i!=null?'Fictional preview title. Try the playback test below.':'Cinema listing only. No video available.')+'</small>':'')+'<div class=actions>'+(m.external?'<a class="btn red" rel="noopener noreferrer" target="_blank" href="'+esc(m.external)+'">Download on DownloadWella ↗</a>':'')+(m.download?'<a class="btn red" download href="'+m.src+(m===test?'':'?download=1')+'">↓ Download</a>':'')+(m!==test?'<button class=btn onclick="toggle(\''+m.id+'\')">'+(saved.includes(m.id)?'Remove from list':'＋ My list')+'</button>':'')+(m.i!=null?'<button class=btn onclick="details(test)">Test player</button>':'')+'</div>')
+const v=panel.querySelector('video')
+if(v){v.onloadedmetadata=()=>{v.currentTime=Number(localStorage['pos'+m.id]||0);v.play().catch(()=>{})};v.ontimeupdate=()=>localStorage['pos'+m.id]=v.ended?0:v.currentTime}
+}
+const standalone=location.protocol==='file:'||document.body.hasAttribute('data-preview')
+async function load(){
+if(!standalone)try{const j=await(await fetch('/api/movies')).json();data=j.movies;$('notice').textContent=j.warning}catch{$('notice').textContent='Catalogue offline. Showing cached or demo titles.'}
+demo=!data.length;catalog=demo?samples:data;render()
+}
+async function send(op,obj={},body){
+const res=await fetch('/api/'+op,{method:'POST',headers:{authorization:'Bearer '+key,'x-movie':encodeURIComponent(JSON.stringify(obj))},body})
+if(!res.ok)throw Error(res.status===403?'Check the admin key in .env.local.':op==='youtube'?'Use a valid HTTPS YouTube video or Shorts link and check the poster URL.':'Check the MP4 or HTTPS DownloadWella page and poster URL.')
+}
+function admin(){
+if(standalone)return openBox('Preview mode','Run the server package to upload and manage movies.')
+if(!key){openBox('Manage library','<form><input type=password required placeholder="Admin key"><button class="btn red">Sign in</button></form>')
+panel.querySelector('form').onsubmit=async e=>{e.preventDefault();key=panel.querySelector('input').value;try{await send('login');admin()}catch(err){key='';alert(err.message)}};return}
+openBox('Manage library','<div class=actions><button class="btn red" onclick="edit()">＋ Upload MP4</button><button class=btn onclick="edit({},true)">＋ DownloadWella</button><button class=btn onclick="edit({},true,true)">＋ YouTube</button><button onclick="key=\'\';modal.close()">Sign out</button></div>'+data.map((m,i)=>'<p class=line>'+esc(m.title)+'<button class=btn onclick="edit(data['+i+'],true)">'+(m.src||m.external?'Edit':'Link')+'</button></p>').join(''))
+}
+function edit(m={},external=false,youtube=!!m.youtubeId){
+external=external&&!m.src
+if(m.id?.startsWith('tm'))m={...m,catalogId:m.id,id:undefined,tags:tagsOf(m).join(', ')}
+
+openBox(external?'Post a video link':m.id?'Edit title':'Publish a movie','<form><input name=title required maxlength=100 placeholder="Title" value="'+esc(m.title)+'">'+fields(m)+'<input name=year required type=number min=1880 max=2100 placeholder="Year" value="'+esc(m.year)+'"><input name=poster type=url placeholder="HTTPS poster URL (optional)" value="'+esc(m.poster)+'"><textarea name=description maxlength=600 placeholder="Synopsis">'+esc(m.description)+'</textarea><textarea name=review maxlength=900 placeholder="Your review">'+esc(m.review)+'</textarea>'+(external?'<label>Source<select name=provider><option value=link>DownloadWella</option><option value=youtube '+(youtube?'selected':'')+'>YouTube</option></select></label><label>Video or download page URL<input type=url name=external required value="'+esc(m.external)+'" placeholder="Paste the HTTPS share link"></label><small>YouTube opens directly. Leave the poster empty to use its thumbnail. DownloadWella opens from movie details.</small>':m.id?'':'MP4 · up to 5 GB<input type=file accept="video/mp4" required>')+'<p><label><input required type=checkbox> I have permission to share this content.</label></p>'+(external?'':'<label><input type=checkbox name=download '+(m.download?'checked':'')+'> Allow licensed downloads</label>')+'<div class=actions><button class="red btn">Save</button><button type=button onclick="admin()">Back</button>'+(m.id?'<button type=button id=remove>Delete</button>':'')+'</div></form>')
+if(m.id)$('remove').onclick=async()=>{if(confirm('Delete this video and listing?')){await send('remove',{id:m.id});await load();admin()}}
+panel.querySelector('form').onsubmit=async e=>{e.preventDefault();const b=e.submitter;b.disabled=true;b.textContent='Saving…';try{let obj=Object.fromEntries(new FormData(e.target));obj.tags=new FormData(e.target).getAll('tag').join(', ');delete obj.tag;obj.id=m.id;obj.catalogId=m.catalogId;await send(external?obj.provider:m.id?'edit':'upload',obj,e.target.querySelector('[type=file]')?.files[0]);await load();home();admin()}catch(err){alert(err.message);b.disabled=false;b.textContent='Retry'}}
+}
+load();if(!standalone)setInterval(load,3600000)
+</script></html>
