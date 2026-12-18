@@ -1,0 +1,4 @@
+project_id = "nosapa"
+
+[functions.catalogue]
+verify_jwt = false

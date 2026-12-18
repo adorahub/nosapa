@@ -16,7 +16,19 @@ function merge(local:any[]){
 export async function GET(r:Request){
  const u=new URL(r.url), op=u.pathname.split('/').pop()
  if(op==='movies'){
- if(process.env.TMDB_TOKEN && Date.now()>due){
+ const project = process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL
+ if(project){
+   try{
+     const endpoint = new URL('/functions/v1/catalogue', project)
+     if(endpoint.protocol!=='https:')throw Error('Invalid Supabase URL')
+     const res=await fetch(endpoint,{next:{revalidate:3600},signal:AbortSignal.timeout(9500)})
+     if(!res.ok)throw Error('Catalogue unavailable')
+     const payload=await res.json()
+     if(!Array.isArray(payload.movies)||!payload.movies.length)throw Error('No listings')
+     feed=payload.movies.filter((m:any)=>/^tm[0-9]+$/.test(m.id)).map(({id,title,year,category,codes,language,description,poster}:any)=>({id,title,year,category,codes,language,description,poster}))
+     warning=payload.partial?'Some sections could not be updated.':''
+   }catch{warning='Supabase catalogue unavailable. Showing saved or demo titles.'}
+ }else if(process.env.TMDB_TOKEN && Date.now()>due){
  due=Date.now()+3600000
  try{
  const res=await fetch('https://api.themoviedb.org/3/movie/now_playing?region=NG&language=en-US',{headers:{Authorization:'Bearer '+process.env.TMDB_TOKEN},cache:'no-store',signal:AbortSignal.timeout(6500)})

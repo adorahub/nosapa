@@ -25,3 +25,8 @@ Choose Manage library → + YouTube. Enter the title, format, year and YouTube s
 
 ## Vercel preview
 Import adorahub/nosapa with the Next.js preset, repository root and default output. Use npm run build. No environment variables are required for the demo catalogue. Leave ADMIN_KEY unset on Vercel until durable storage is connected. Both uploaded videos and external link records currently need a writable persistent filesystem. TMDB_TOKEN is optional for cinema listings and must stay server-side.
+
+## Supabase movie listings
+Deploy supabase/functions/catalogue/index.ts as the public read-only catalogue function. With the Supabase CLI use supabase functions deploy catalogue --project-ref YOUR_PROJECT_REF --no-verify-jwt. In the project dashboard under Edge Functions → Secrets set TMDB_TOKEN to the private TMDB API Read Access Token. Never commit the token. Set SUPABASE_URL on the Next.js deployment to the project base URL and redeploy. No database key is needed for this read-only feed. This takes priority over the original direct TMDB integration.
+
+Check /api/movies for titles with tm IDs. The first pages of Nigerian cinema releases, worldwide weekly trends and popular movies are deduplicated by TMDB ID. Refresh is demand-driven with an hourly cache. These listings do not include playable files. Admin records and uploads still use local storage.
